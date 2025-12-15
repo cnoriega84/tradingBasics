@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Candlestick 101 - Learn Trading</title>
+    <style>
+        :root {
+            --bg: #0c0f0c;
+            --panel: #0f140f;
+            --text: #f5fff2;
+            --muted: #b8cbb8;
+            --line: #1c281c;
+            --accent: #00ff6a;
+            --accent-soft: rgba(0, 255, 106, 0.12);
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            padding: 18px;
+        }
+
+        .top-nav {
+            max-width: 1100px;
+            margin: 0 auto 20px auto;
+            padding: 12px 18px;
+            background: rgba(0, 0, 0, 0.92);
+            border: 1px solid rgba(0, 255, 0, 0.25);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+            box-shadow: 0 6px 25px rgba(0, 0, 0, 0.35);
+        }
+
+        .nav-brand {
+            color: var(--accent);
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .nav-toggle {
+            display: none;
+            background: rgba(0, 0, 0, 0.5);
+            border: 1px solid rgba(0, 255, 0, 0.35);
+            color: var(--accent);
+            padding: 8px 10px;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        .nav-links a {
+            color: #f0f0f0;
+            text-decoration: none;
+            font-weight: 600;
+            padding: 8px 10px;
+            border-radius: 8px;
+            transition: background 0.2s ease, color 0.2s ease;
+        }
+
+        .nav-links a:hover {
+            background: rgba(0, 255, 0, 0.1);
+            color: var(--accent);
+        }
+
+        @media (max-width: 700px) {
+            .top-nav {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 8px;
+            }
+
+            .nav-toggle {
+                display: inline-flex;
+            }
+
+            .nav-links {
+                display: none;
+                width: 100%;
+                flex-direction: column;
+                padding-top: 6px;
+            }
+
+            .nav-links.open {
+                display: flex;
+            }
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            padding: 32px 20px;
+            background: linear-gradient(135deg, rgba(0, 255, 120, 0.15), rgba(0, 0, 0, 0.7));
+            border-radius: 16px;
+            margin-bottom: 24px;
+            border: 1px solid rgba(0, 255, 0, 0.2);
+            box-shadow: 0 12px 30px rgba(0,0,0,0.35);
+        }
+
+        h1 {
+            font-size: 2.3em;
+            margin-bottom: 10px;
+            color: var(--accent);
+        }
+
+        .subtitle {
+            font-size: 1.05em;
+            color: var(--muted);
+        }
+
+        .section {
+            background: var(--panel);
+            border-radius: 14px;
+            padding: 24px;
+            margin-bottom: 18px;
+            border: 1px solid var(--line);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+        }
+
+        h2 {
+            color: var(--accent);
+            font-size: 1.6em;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        h3 {
+            color: var(--text);
+            font-size: 1.2em;
+            margin: 18px 0 10px 0;
+            padding-bottom: 6px;
+            border-bottom: 1px solid var(--line);
+        }
+
+        .candle-anatomy {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 16px;
+            margin: 16px 0;
+        }
+
+        .candle-part {
+            background: #0c120c;
+            padding: 18px;
+            border-radius: 10px;
+            text-align: center;
+            border: 1px solid var(--line);
+        }
+
+        .candle-part h4 {
+            color: var(--accent);
+            margin-bottom: 8px;
+            font-size: 1.05em;
+        }
+
+        .key-point {
+            background: #0c120c;
+            padding: 14px;
+            border-radius: 10px;
+            margin: 10px 0;
+            border: 1px solid var(--line);
+            border-left: 4px solid var(--accent);
+        }
+
+        .pattern-card {
+            background: #0c120c;
+            padding: 16px;
+            border-radius: 12px;
+            margin: 12px 0;
+            border: 1px solid var(--line);
+        }
+
+        .pattern-card h4 {
+            color: var(--accent);
+            font-size: 1.1em;
+            margin-bottom: 8px;
+        }
+
+        .stars {
+            color: var(--accent);
+            font-size: 1.1em;
+        }
+
+        .tip {
+            background: var(--accent-soft);
+            padding: 14px;
+            border-radius: 10px;
+            margin: 12px 0;
+            border-left: 4px solid var(--accent);
+        }
+
+        .warning {
+            background: rgba(255, 77, 77, 0.12);
+            padding: 14px;
+            border-radius: 10px;
+            margin: 12px 0;
+            border-left: 4px solid #ff4d4d;
+        }
+
+        .checklist {
+            background: #0c120c;
+            padding: 16px;
+            border-radius: 10px;
+            margin: 12px 0;
+            border: 1px solid var(--line);
+        }
+
+        .checklist li {
+            padding: 10px 0;
+            border-bottom: 1px solid var(--line);
+            color: var(--text);
+        }
+
+        .checklist li:last-child {
+            border-bottom: none;
+        }
+
+        ul {
+            margin-left: 20px;
+            margin-top: 10px;
+        }
+
+        li {
+            margin: 8px 0;
+            color: var(--text);
+        }
+
+        strong {
+            color: var(--accent);
+        }
+
+        .highlight {
+            color: var(--accent);
+            font-weight: bold;
+        }
+
+        .emoji {
+            font-size: 1.2em;
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2em;
+            }
+            
+            .section {
+                padding: 18px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="top-nav">
+        <div class="nav-brand">Trading Playbook</div>
+        <button class="nav-toggle" aria-expanded="false" aria-label="Toggle navigation">☰ Menu</button>
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="beginnertips.html">Beginner Hub</a>
+            <a href="trading_confluence_guide.html">Trading Confluences</a>
+            <a href="candlestick_guide.html">Candlestick Guide</a>
+            <a href="financial_markets_guide.html">Financial Markets</a>
+            <a href="where_to_trade.html">Where to Trade</a>
+        </div>
+    </nav>
+    <div class="container">
+        <header>
+            <h1>🕯️ Candlestick 101</h1>
+            <p class="subtitle">Learn how to read price action like a pro</p>
+        </header>
+
+        <div class="section">
+            <h2>🧠 What's a Candlestick?</h2>
+            <p>A candlestick shows you <strong>who was winning the fight</strong> during a period of time. That's it!</p>
+            <p style="margin-top: 15px;">Think of it like a battle between buyers and sellers. The candle tells you who won.</p>
+        </div>
+
+    <div class="section">
+        <h2>📊 Anatomy of ONE Candle</h2>
+            <p>Every candle has 4 prices you need to know:</p>
+            
+            <div class="candle-anatomy">
+                <div class="candle-part">
+                    <h4>1️⃣ Open</h4>
+                    <p>Where price started</p>
+                    <p style="color: #888;">The first punch thrown</p>
+                </div>
+                
+                <div class="candle-part">
+                    <h4>2️⃣ Close</h4>
+                    <p>Where price ended</p>
+                    <p style="color: #888;">Who won the round</p>
+                    <p style="color: #008000; margin-top: 10px;">⭐ THIS MATTERS MOST</p>
+                </div>
+                
+                <div class="candle-part">
+                    <h4>3️⃣ High (Top Wick)</h4>
+                    <p>Highest price reached</p>
+                    <p style="color: #888;">How far buyers pushed before getting slapped back</p>
+                </div>
+                
+                <div class="candle-part">
+                    <h4>4️⃣ Low (Bottom Wick)</h4>
+                    <p>Lowest price reached</p>
+                    <p style="color: #888;">How far sellers pushed before getting rejected</p>
+                </div>
+            </div>
+
+            <div class="tip">
+                <strong>Close above open</strong> → Buyers win 🟢<br>
+                <strong>Close below open</strong> → Sellers win 🔴
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>🧱 Body vs Wicks (Super Important!)</h2>
+            
+            <div class="key-point">
+                <h3>Big Body</h3>
+                <p>Strong conviction - one side dominated the fight</p>
+            </div>
+
+            <div class="key-point">
+                <h3>Small Body</h3>
+                <p>Indecision - it was a tug-of-war, nobody clearly won</p>
+            </div>
+
+            <div class="key-point">
+                <h3>Long Top Wick</h3>
+                <p>Buyers tried to push higher → FAILED</p>
+                <p>Selling pressure from above</p>
+            </div>
+
+            <div class="key-point">
+                <h3>Long Bottom Wick</h3>
+                <p>Sellers tried to push lower → FAILED</p>
+                <p>Buying pressure from below</p>
+            </div>
+
+            <div class="tip">
+                <strong>Remember:</strong><br>
+                📌 Wicks = rejection (someone got pushed back)<br>
+                📌 Bodies = control (someone dominated)
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>🟢🔴 Green vs Red Candles</h2>
+            
+            <h3>🟢 Green Candle (Bullish)</h3>
+            <p><strong>Close is HIGHER than Open</strong></p>
+            <p>Buyers had control during this time</p>
+            <div class="tip">
+                Stronger if:<br>
+                ✓ Big body<br>
+                ✓ Small top wick
+            </div>
+
+            <h3 style="margin-top: 30px;">🔴 Red Candle (Bearish)</h3>
+            <p><strong>Close is LOWER than Open</strong></p>
+            <p>Sellers had control during this time</p>
+            <div class="tip">
+                Stronger if:<br>
+                ✓ Big body<br>
+                ✓ Small bottom wick
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>🔥 The ONLY 5 Patterns You Need</h2>
+            <p>Forget memorizing 50 patterns. These are the ones that actually work:</p>
+
+            <div class="pattern-card">
+                <h4>1️⃣ Pin Bar (Wick Rejection) <span class="stars">⭐⭐⭐⭐⭐</span></h4>
+                <p><strong>What it looks like:</strong> Long wick sticking out + small body</p>
+                <p><strong>What it means:</strong> Price tried to go somewhere and got VIOLENTLY rejected</p>
+                <div class="tip">
+                    <strong>How to use it:</strong><br>
+                    • Bullish pin (long bottom wick) at support = buy signal<br>
+                    • Bearish pin (long top wick) at resistance = sell signal<br>
+                    📌 Best used at key levels - trash in the middle of nowhere
+                </div>
+            </div>
+
+            <div class="pattern-card">
+                <h4>2️⃣ Engulfing Candle (Control Shift)</h4>
+                <p><strong>What it looks like:</strong> One candle completely eats the previous one</p>
+                <p><strong>What it means:</strong> Momentum flipped - one side took control decisively</p>
+                <div class="tip">
+                    <strong>How to use it:</strong><br>
+                    • Bullish engulfing at support = go long<br>
+                    • Bearish engulfing at resistance = go short<br>
+                    📌 Bigger timeframe = stronger signal
+                </div>
+            </div>
+
+            <div class="pattern-card">
+                <h4>3️⃣ Inside Bar (Compression)</h4>
+                <p><strong>What it looks like:</strong> Candle completely inside the previous candle</p>
+                <p><strong>What it means:</strong> Market is loading up - volatility compression</p>
+                <div class="tip">
+                    <strong>How to use it:</strong><br>
+                    • Wait for the breakout<br>
+                    • Trade in direction of the bigger trend<br>
+                    📌 Don't guess the breakout - react to it
+                </div>
+            </div>
+
+            <div class="pattern-card">
+                <h4>4️⃣ Doji (Indecision)</h4>
+                <p><strong>What it looks like:</strong> Tiny body with wicks on both sides</p>
+                <p><strong>What it means:</strong> Nobody won - balance point</p>
+                <div class="warning">
+                    <strong>⚠️ WARNING:</strong> Never trade this alone!<br>
+                    Use it as a warning sign:<br>
+                    • At top = buyers might be exhausted<br>
+                    • At bottom = sellers might be losing steam
+                </div>
+            </div>
+
+            <div class="pattern-card">
+                <h4>5️⃣ Break & Retest (Confirmation King 👑)</h4>
+                <p><strong>What it looks like:</strong> Level breaks → price comes back → holds with strong candle</p>
+                <p><strong>What it means:</strong> Old resistance becomes new support (or vice versa)</p>
+                <div class="tip">
+                    <strong>How to use it:</strong><br>
+                    • Enter on the confirmation candle<br>
+                    • Stop loss below/above the level<br>
+                    📌 This is how institutions enter trades
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>🧠 Wick Psychology (Where the Edge Is)</h2>
+            
+            <div class="key-point">
+                <h4>Long Bottom Wick</h4>
+                <p>Sellers tried → FAILED</p>
+                <p>Buyers stepped in and defended</p>
+                <p style="color: #008000;">= Demand zone</p>
+            </div>
+
+            <div class="key-point">
+                <h4>Long Top Wick</h4>
+                <p>Buyers tried → FAILED</p>
+                <p>Sellers defended successfully</p>
+                <p style="color: #ff3333;">= Supply zone</p>
+            </div>
+
+            <div class="tip">
+                📌 <strong>Multiple wicks at the same level = STRONG interest</strong><br>
+                This is where big players are watching!
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>🪤 Candle Traps (Learn This or Lose Money)</h2>
+            
+            <div class="warning">
+                <h4>❌ ROOKIE MISTAKE</h4>
+                <p>"I see a green candle, so I'll buy!"</p>
+                <p><strong>WRONG.</strong> Context matters!</p>
+            </div>
+
+            <h3>🪤 Bull Trap</h3>
+            <ul>
+                <li>Big green candle</li>
+                <li>Long top wick</li>
+                <li>Closes weak</li>
+                <li>At resistance</li>
+            </ul>
+            <p style="color: #ff3333; margin-top: 10px;"><strong>→ Buyers just got trapped!</strong></p>
+
+            <h3 style="margin-top: 20px;">🪤 Bear Trap</h3>
+            <ul>
+                <li>Big red candle</li>
+                <li>Long bottom wick</li>
+                <li>Closes strong</li>
+                <li>At support</li>
+            </ul>
+            <p style="color: #008000; margin-top: 10px;"><strong>→ Shorts are cooked!</strong></p>
+        </div>
+
+        <div class="section">
+            <h2>⏱️ Timeframe Truth</h2>
+            <p>Not all candles are equal! Here's what different timeframes mean:</p>
+            
+            <div class="key-point">
+                <strong>1 min</strong> → Short-term noise (ignore most of the time)
+            </div>
+            <div class="key-point">
+                <strong>5-15 min</strong> → Intraday battle
+            </div>
+            <div class="key-point">
+                <strong>1H-4H</strong> → Real intent (this matters!)
+            </div>
+            <div class="key-point">
+                <strong>Daily</strong> → What institutions are doing
+            </div>
+
+            <div class="tip">
+                <strong>Trading Hierarchy:</strong><br>
+                📊 Daily/4H → Direction (which way?)<br>
+                🎯 1H/15m → Setup (where to enter?)<br>
+                🎪 5m/1m → Entry (precise timing)<br><br>
+                📌 Never let a 1-minute candle override a daily candle!
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>✅ Trading Checklist</h2>
+            <p>Before entering ANY trade, ask yourself these 5 questions:</p>
+            
+            <div class="checklist">
+                <ul style="list-style: none; margin-left: 0;">
+                    <li>✓ <strong>What's the trend?</strong> (Don't fight it)</li>
+                    <li>✓ <strong>Am I at a key level?</strong> (Support/resistance)</li>
+                    <li>✓ <strong>Did a candle confirm my idea?</strong> (Pin bar, engulfing, etc.)</li>
+                    <li>✓ <strong>Is the wick showing rejection?</strong> (Failed push = opportunity)</li>
+                    <li>✓ <strong>Where is my invalidation?</strong> (Stop loss!)</li>
+                </ul>
+            </div>
+
+            <div class="warning">
+                <strong>If you can't answer all 5 → NO TRADE</strong>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>💡 The Truth About Candles</h2>
+            
+            <div class="tip" style="font-size: 1.1em;">
+                <p><strong>Candles don't predict the future.</strong></p>
+                <p>They tell you who just lost money.</p>
+                <p style="margin-top: 15px;">Your job is to:</p>
+                <ul>
+                    <li><strong>Join strength</strong> (go with winners)</li>
+                    <li><strong>Fade weakness</strong> (bet against losers)</li>
+                    <li><strong>Let losers prove you wrong fast</strong> (tight stops)</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>🚨 Final Warning</h2>
+            <div class="warning">
+                <h4>A candle ONLY matters when:</h4>
+                <ul>
+                    <li>It's at a <strong>key level</strong></li>
+                    <li>It's in the <strong>right trend</strong></li>
+                    <li>It has <strong>proper context</strong></li>
+                </ul>
+                <p style="margin-top: 15px;"><strong>Same candle, different location = totally different meaning!</strong></p>
+            </div>
+        </div>
+
+        <div style="text-align: center; padding: 40px 20px; color: #008000; font-size: 1.3em;">
+            <p><strong>Remember:</strong> Candles confirm who just won.</p>
+            <p>They don't tell you what's next.</p>
+        </div>
+    </div>
+    <script>
+        const navToggle = document.querySelector('.nav-toggle');
+        const navLinks = document.querySelector('.nav-links');
+        if (navToggle && navLinks) {
+            navToggle.addEventListener('click', () => {
+                const open = navLinks.classList.toggle('open');
+                navToggle.setAttribute('aria-expanded', open);
+            });
+        }
+    </script>
+</body>
+</html>

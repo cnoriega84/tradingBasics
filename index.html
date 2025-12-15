@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trading Playbook - Home</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: radial-gradient(circle at 20% 20%, rgba(0, 255, 90, 0.08), transparent 25%), 
+                        radial-gradient(circle at 80% 0%, rgba(0, 255, 120, 0.1), transparent 20%),
+                        linear-gradient(135deg, #0d0f10, #1c1f22 60%, #0f1113);
+            color: #e5e7eb;
+            min-height: 100vh;
+            padding: 24px;
+        }
+        
+        .top-nav {
+            max-width: 1100px;
+            margin: 0 auto 20px auto;
+            padding: 12px 18px;
+            background: rgba(0, 0, 0, 0.92);
+            border: 1px solid rgba(0, 255, 0, 0.25);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+            box-shadow: 0 6px 25px rgba(0, 0, 0, 0.35);
+        }
+        
+        .nav-brand {
+            color: #00ff6a;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+        
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .nav-toggle {
+            display: none;
+            background: rgba(0, 0, 0, 0.5);
+            border: 1px solid rgba(0, 255, 0, 0.35);
+            color: #00ff6a;
+            padding: 8px 10px;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+        
+        .nav-links a {
+            color: #f0f0f0;
+            text-decoration: none;
+            font-weight: 600;
+            padding: 8px 10px;
+            border-radius: 8px;
+            transition: background 0.2s ease, color 0.2s ease;
+        }
+        
+        .nav-links a:hover {
+            background: rgba(0, 255, 0, 0.1);
+            color: #00ff6a;
+        }
+        
+        @media (max-width: 700px) {
+            .top-nav {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 8px;
+            }
+            
+            .nav-links {
+                display: none;
+                width: 100%;
+                flex-direction: column;
+                padding-top: 6px;
+            }
+
+            .nav-links.open {
+                display: flex;
+            }
+
+            .nav-toggle {
+                display: inline-flex;
+            }
+        }
+        
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+        
+        .hero {
+            background: linear-gradient(135deg, rgba(0, 255, 120, 0.15), rgba(0, 0, 0, 0.7));
+            border: 1px solid rgba(0, 255, 90, 0.25);
+            border-radius: 18px;
+            padding: 36px;
+            box-shadow: 0 15px 45px rgba(0, 0, 0, 0.35);
+            margin-bottom: 28px;
+        }
+        
+        .hero h1 {
+            font-size: 2.3em;
+            margin-bottom: 10px;
+            color: #f8fafc;
+        }
+        
+        .hero p {
+            color: #cbd5e1;
+            max-width: 740px;
+            line-height: 1.7;
+            font-size: 1.05em;
+        }
+        
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+        
+        .guide-card {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(0, 255, 90, 0.12);
+            border-radius: 14px;
+            padding: 20px;
+            box-shadow: 0 8px 28px rgba(0, 0, 0, 0.25);
+            transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+        
+        .guide-card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(0, 255, 90, 0.35);
+            box-shadow: 0 12px 32px rgba(0, 255, 90, 0.1);
+        }
+        
+        .guide-title {
+            color: #00ff6a;
+            font-size: 1.2em;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .guide-summary {
+            color: #d1d5db;
+            line-height: 1.6;
+            margin-bottom: 12px;
+        }
+        
+        .guide-points {
+            margin-bottom: 14px;
+            color: #cbd5e1;
+        }
+        
+        .guide-points li {
+            margin-left: 18px;
+            margin-bottom: 6px;
+        }
+        
+        .cta-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 12px;
+            border-radius: 10px;
+            text-decoration: none;
+            color: #0b0c0d;
+            background: linear-gradient(135deg, #00ff6a, #00d45a);
+            font-weight: 700;
+            box-shadow: 0 6px 20px rgba(0, 255, 90, 0.35);
+        }
+        
+        .cta-link:hover {
+            filter: brightness(1.05);
+        }
+        
+        .footer-note {
+            text-align: center;
+            color: #94a3b8;
+            margin-top: 28px;
+            font-size: 0.95em;
+        }
+    </style>
+</head>
+<body>
+    <nav class="top-nav">
+        <div class="nav-brand">Trading Playbook</div>
+        <button class="nav-toggle" aria-expanded="false" aria-label="Toggle navigation">☰ Menu</button>
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="beginnertips.html">Beginner Hub</a>
+            <a href="trading_confluence_guide.html">Trading Confluences</a>
+            <a href="candlestick_guide.html">Candlestick Guide</a>
+            <a href="financial_markets_guide.html">Financial Markets</a>
+            <a href="where_to_trade.html">Where to Trade</a>
+        </div>
+    </nav>
+    
+    <div class="container">
+        <section class="hero">
+            <h1>Trading Playbook Overview</h1>
+            <p>Start here to see how the pieces fit together. These guides show you the big-picture market forces, how to read price action, and the simple 3-step checklist pros use to enter trades with confidence.</p>
+        </section>
+        
+        <section class="card-grid">
+            <article class="guide-card">
+                <h2 class="guide-title">🎯 The Big 3 Trading Confluences</h2>
+                <p class="guide-summary">A quick checklist to filter trades: trade with the trend, only at key levels, and wait for confirmation before pulling the trigger.</p>
+                <ul class="guide-points">
+                    <li>Spot trend with higher highs/lows, moving averages, or VWAP.</li>
+                    <li>Trade only at meaningful levels like prior highs/lows or VWAP.</li>
+                    <li>Use confirmation (engulfing candles, volume spikes) before entry.</li>
+                </ul>
+                <a class="cta-link" href="trading_confluence_guide.html">Open Confluence Guide →</a>
+            </article>
+            
+            <article class="guide-card">
+                <h2 class="guide-title">🕯️ Candlestick 101</h2>
+                <p class="guide-summary">Learn to read who is winning each candle and why patterns like engulfing bars and pin bars matter at key levels.</p>
+                <ul class="guide-points">
+                    <li>Understand candle anatomy and what wicks/bodies signal.</li>
+                    <li>Recognize high-probability patterns and common traps.</li>
+                    <li>Use a quick checklist to pair patterns with trend and level.</li>
+                </ul>
+                <a class="cta-link" href="candlestick_guide.html">Open Candlestick Guide →</a>
+            </article>
+            
+            <article class="guide-card">
+                <h2 class="guide-title">🌐 Financial Markets Guide</h2>
+                <p class="guide-summary">A plain-English tour of the macro drivers behind market moves so you know what big money is watching.</p>
+                <ul class="guide-points">
+                    <li>Rates, inflation, and the yield curve as market warning lights.</li>
+                    <li>Money supply, Fed balance sheet, and liquidity gauges.</li>
+                    <li>How earnings, fear gauges, and the dollar shift risk appetite.</li>
+                </ul>
+                <a class="cta-link" href="financial_markets_guide.html">Open Markets Guide →</a>
+            </article>
+
+            <article class="guide-card">
+                <h2 class="guide-title">🏦 Where to Trade</h2>
+                <p class="guide-summary">Regulated brokers, crypto exchanges, and stock platforms you can use to put these ideas into action.</p>
+                <ul class="guide-points">
+                    <li>Compare FX brokers, crypto exchanges, and stock brokerages.</li>
+                    <li>See fee types (spreads, commissions) and funding notes.</li>
+                    <li>Go straight to sign-up or learn-more links.</li>
+                </ul>
+                <a class="cta-link" href="where_to_trade.html">Open Trading Venues →</a>
+            </article>
+
+            <article class="guide-card">
+                <h2 class="guide-title">📘 Beginner Tips</h2>
+                <p class="guide-summary">A quick-start checklist and calculators for brand new traders, focused on basics and avoiding common math mistakes.</p>
+                <ul class="guide-points">
+                    <li>Simple P/L, break-even, and position size calculators.</li>
+                    <li>Plain-language examples (per-share moves, fees, taxes).</li>
+                    <li>Links to when-to-trade windows and setup checklists.</li>
+                </ul>
+                <a class="cta-link" href="beginnertips.html">Open Beginner Tips →</a>
+            </article>
+        </section>
+        
+        <p class="footer-note">Tip: Move from macro → candlesticks → confluences to build a complete trade idea.</p>
+    </div>
+    <script>
+        const navToggle = document.querySelector('.nav-toggle');
+        const navLinks = document.querySelector('.nav-links');
+        if (navToggle && navLinks) {
+            navToggle.addEventListener('click', () => {
+                const open = navLinks.classList.toggle('open');
+                navToggle.setAttribute('aria-expanded', open);
+            });
+        }
+    </script>
+</body>
+</html>

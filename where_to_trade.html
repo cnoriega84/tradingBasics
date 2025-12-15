@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Where to Trade - Platforms Overview</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: radial-gradient(circle at 20% 20%, rgba(0, 255, 90, 0.08), transparent 25%), 
+                        radial-gradient(circle at 80% 0%, rgba(0, 255, 120, 0.1), transparent 20%),
+                        linear-gradient(135deg, #0d0f10, #1c1f22 60%, #0f1113);
+            color: #e5e7eb;
+            min-height: 100vh;
+            padding: 24px;
+        }
+        
+        .top-nav {
+            max-width: 1100px;
+            margin: 0 auto 20px auto;
+            padding: 12px 18px;
+            background: rgba(0, 0, 0, 0.92);
+            border: 1px solid rgba(0, 255, 0, 0.25);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+            box-shadow: 0 6px 25px rgba(0, 0, 0, 0.35);
+        }
+        
+        .nav-brand {
+            color: #00ff6a;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+        
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .nav-toggle {
+            display: none;
+            background: rgba(0, 0, 0, 0.5);
+            border: 1px solid rgba(0, 255, 0, 0.35);
+            color: #00ff6a;
+            padding: 8px 10px;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+        
+        .nav-links a {
+            color: #f0f0f0;
+            text-decoration: none;
+            font-weight: 600;
+            padding: 8px 10px;
+            border-radius: 8px;
+            transition: background 0.2s ease, color 0.2s ease;
+        }
+        
+        .nav-links a:hover {
+            background: rgba(0, 255, 0, 0.1);
+            color: #00ff6a;
+        }
+        
+        @media (max-width: 700px) {
+            .top-nav {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 8px;
+            }
+            
+            .nav-toggle {
+                display: inline-flex;
+            }
+            
+            .nav-links {
+                display: none;
+                width: 100%;
+                flex-direction: column;
+                padding-top: 6px;
+            }
+            
+            .nav-links.open {
+                display: flex;
+            }
+        }
+        
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+        
+        .hero {
+            background: linear-gradient(135deg, rgba(0, 255, 120, 0.15), rgba(0, 0, 0, 0.7));
+            border: 1px solid rgba(0, 255, 90, 0.25);
+            border-radius: 18px;
+            padding: 30px;
+            box-shadow: 0 15px 45px rgba(0, 0, 0, 0.35);
+            margin-bottom: 22px;
+        }
+        
+        .hero h1 {
+            font-size: 2em;
+            margin-bottom: 10px;
+            color: #f8fafc;
+        }
+        
+        .hero p {
+            color: #cbd5e1;
+            max-width: 800px;
+            line-height: 1.7;
+        }
+        
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 18px;
+        }
+        
+        .card {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(0, 255, 90, 0.12);
+            border-radius: 14px;
+            padding: 20px;
+            box-shadow: 0 8px 28px rgba(0, 0, 0, 0.25);
+        }
+        
+        .card h2 {
+            color: #00ff6a;
+            font-size: 1.2em;
+            margin-bottom: 10px;
+        }
+        
+        .note {
+            color: #cbd5e1;
+            line-height: 1.6;
+            margin-bottom: 12px;
+        }
+        
+        .list-title {
+            color: #f8fafc;
+            font-weight: 700;
+            margin: 10px 0 6px;
+        }
+        
+        .link-list {
+            list-style: none;
+            margin-left: 0;
+        }
+        
+        .link-list li {
+            margin: 8px 0;
+            line-height: 1.5;
+        }
+        
+        .link-list a {
+            color: #9ef3c4;
+            text-decoration: none;
+            font-weight: 600;
+        }
+        
+        .link-list a:hover {
+            text-decoration: underline;
+        }
+        
+        .tag {
+            display: inline-block;
+            background: rgba(0, 255, 120, 0.12);
+            border: 1px solid rgba(0, 255, 120, 0.35);
+            color: #e5e7eb;
+            border-radius: 999px;
+            padding: 4px 9px;
+            font-size: 0.8em;
+            margin-left: 6px;
+        }
+        
+        .footnote {
+            margin-top: 18px;
+            color: #94a3b8;
+            font-size: 0.95em;
+        }
+    </style>
+</head>
+<body>
+    <nav class="top-nav">
+        <div class="nav-brand">Trading Playbook</div>
+        <button class="nav-toggle" aria-expanded="false" aria-label="Toggle navigation">☰ Menu</button>
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="beginnertips.html">Beginner Hub</a>
+            <a href="trading_confluence_guide.html">Trading Confluences</a>
+            <a href="candlestick_guide.html">Candlestick Guide</a>
+            <a href="financial_markets_guide.html">Financial Markets</a>
+            <a href="where_to_trade.html">Where to Trade</a>
+        </div>
+    </nav>
+    
+    <div class="container">
+        <section class="hero">
+            <h1>Where You Can Trade (FX, Crypto, Stocks)</h1>
+            <p>Use regulated brokers and well-known exchanges. Compare spreads/fees, funding options, and whether they offer paper trading so you can practice before risking real money.</p>
+        </section>
+        
+        <section class="grid">
+            <article class="card">
+                <h2>Forex Brokers</h2>
+                <p class="note">FX trades on pairs (EUR/USD, GBP/JPY). Look for low spreads, strong regulation, and solid execution.</p>
+                <div class="list-title">Popular choices</div>
+                <ul class="link-list">
+                    <li><a href="https://www.ig.com" target="_blank">IG</a> <span class="tag">Regulated</span></li>
+                    <li><a href="https://www.oanda.com" target="_blank">OANDA</a> <span class="tag">Regulated</span></li>
+                    <li><a href="https://www.forex.com" target="_blank">FOREX.com</a> <span class="tag">Regulated</span></li>
+                    <li><a href="https://www.interactivebrokers.com" target="_blank">Interactive Brokers</a> <span class="tag">Multi-asset</span></li>
+                </ul>
+                <div class="list-title">What to check</div>
+                <ul class="link-list">
+                    <li>Spreads/commissions on majors vs minors</li>
+                    <li>Leverage rules in your region</li>
+                    <li>Deposit/withdrawal fees and methods</li>
+                </ul>
+            </article>
+            
+            <article class="card">
+                <h2>Crypto Exchanges</h2>
+                <p class="note">Choose exchanges with strong security, proof-of-reserves, and clear fee schedules. Use hardware wallets for long-term storage.</p>
+                <div class="list-title">Popular choices</div>
+                <ul class="link-list">
+                    <li><a href="https://www.coinbase.com" target="_blank">Coinbase</a> <span class="tag">US-friendly</span></li>
+                    <li><a href="https://www.binance.com" target="_blank">Binance</a> <span class="tag">Global</span></li>
+                    <li><a href="https://www.kraken.com" target="_blank">Kraken</a> <span class="tag">US/EU</span></li>
+                    <li><a href="https://www.gemini.com" target="_blank">Gemini</a> <span class="tag">Regulated</span></li>
+                    <li><a href="https://www.uphold.com" target="_blank">Uphold</a> <span class="tag">US/EU</span></li>
+                </ul>
+                <div class="list-title">What to check</div>
+                <ul class="link-list">
+                    <li>Trading fees (maker/taker) and funding costs</li>
+                    <li>Asset coverage and liquidity on pairs you trade</li>
+                    <li>Security: 2FA, withdrawals whitelist, cold storage</li>
+                </ul>
+            </article>
+            
+            <article class="card">
+                <h2>Stocks & ETFs</h2>
+                <p class="note">Look for zero-commission equity trades, good charting, and order types (OCO, bracket orders) to manage risk.</p>
+                <div class="list-title">Popular choices</div>
+                <ul class="link-list">
+                    <li><a href="https://www.tdameritrade.com" target="_blank">TD Ameritrade</a> <span class="tag">US</span></li>
+                    <li><a href="https://www.fidelity.com" target="_blank">Fidelity</a> <span class="tag">US</span></li>
+                    <li><a href="https://www.schwab.com" target="_blank">Charles Schwab</a> <span class="tag">US</span></li>
+                    <li><a href="https://www.interactivebrokers.com" target="_blank">Interactive Brokers</a> <span class="tag">Global access</span></li>
+                    <li><a href="https://www.etoro.com" target="_blank">eToro</a> <span class="tag">Social</span></li>
+                    <li><a href="https://www.webull.com" target="_blank">Webull</a> <span class="tag">US</span></li>
+                    <li><a href="https://www.robinhood.com" target="_blank">Robinhood</a> <span class="tag">US</span></li>
+                </ul>
+                <div class="list-title">What to check</div>
+                <ul class="link-list">
+                    <li>Market access (US, EU, APAC) and pre/post-market hours</li>
+                    <li>Options support and margin rates</li>
+                    <li>Data fees for real-time quotes</li>
+                </ul>
+            </article>
+        </section>
+
+        <section class="card" style="margin-top: 20px;">
+            <h2>How Brokers/Exchanges Make Money</h2>
+            <p class="note">Knowing the revenue model helps you spot your true costs and choose the right venue for your style.</p>
+            <div class="list-title">Common revenue streams</div>
+            <ul class="link-list">
+                <li>Spreads: Mark-up between bid/ask (common in FX).</li>
+                <li>Commissions: Per-share or per-trade fees (stocks/options/FX ECN).</li>
+                <li>Payment for Order Flow: Rebates for routing flow instead of best price improvement (equities/options in some regions).</li>
+                <li>Financing/Margin: Interest on borrowed buying power or short sales.</li>
+                <li>Swap/Overnight: Rollover costs/credits for holding FX/CFD positions.</li>
+                <li>Data/Platform: Market data, level 2, routing, or pro tool subscriptions.</li>
+                <li>FX Conversion: Fees when funding/withdrawing in another currency.</li>
+                <li>Withdrawal/Transfer: Bank wires, crypto withdrawal fees, ACAT/transfer charges.</li>
+            </ul>
+        </section>
+
+        <section class="card" style="margin-top: 14px;">
+            <h2>Quick Break-even Math</h2>
+            <p class="note">Estimate the move you need to cover costs. Plug in your broker’s exact fees and your tax rate.</p>
+            <div class="list-title">Formula (per trade)</div>
+            <ul class="link-list">
+                <li>Gross P/L = (Exit Price - Entry Price) × Position Size</li>
+                <li>Total Fees = Commissions + Spreads/Slippage + Financing/Swap</li>
+                <li>Tax Reserve (optional) = Gross P/L × Tax Rate</li>
+                <li>Net P/L = Gross P/L - Total Fees - Tax Reserve</li>
+            </ul>
+            <div class="list-title">Example</div>
+            <ul class="link-list">
+                <li>Per-share move drives profit. Change × shares = P/L.</li>
+                <li>Example A (large-cap): Buy 100 @ $50, sell @ $51 → ($51 - $50) × 100 = $100 gross.</li>
+                <li>Example B (penny move): Buy 100 @ $0.50, sell @ $0.51 → ($0.51 - $0.50) × 100 = $1 gross (2% on $50 outlay).</li>
+                <li>Fees: say $5 commission + $2 slippage/spread = $7 total fees.</li>
+                <li>Tax reserve: 20% × gross ($20 if gross is $100; $0.20 if gross is $1).</li>
+                <li>Net P/L (Example A) = $100 - $7 - $20 = $73. Break-even move = ($7 + $20) / 100 ≈ $0.27/share.</li>
+                <li>Net P/L (Example B) = $1 - $7 - $0.20 = -$6.20. Break-even move ≈ ($7 + $0.20) / 100 ≈ $0.072/share (needs ~7.2 cents up).</li>
+            </ul>
+            <p class="footnote">Tip: Tight entries and lower fees reduce how far price must move before you’re profitable.</p>
+        </section>
+        
+        <p class="footnote">Tip: Start with a demo/paper account if available, then size small on live trades until you trust the platform and your process.</p>
+    </div>
+    <script>
+      const navToggle = document.querySelector('.nav-toggle');
+      const navLinks = document.querySelector('.nav-links');
+      if (navToggle && navLinks) {
+        navToggle.addEventListener('click', () => {
+          const open = navLinks.classList.toggle('open');
+          navToggle.setAttribute('aria-expanded', open);
+        });
+      }
+    </script>
+</body>
+</html>
